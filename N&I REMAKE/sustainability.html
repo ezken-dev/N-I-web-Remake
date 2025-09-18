@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N&I Group - Sustainability</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .dropdown .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.95);
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0.2s;
+            pointer-events: none;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        h1, h2, h3, h4, h5, h6, .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/sustainability%20banner.png?raw=true');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        #main-header {
+            background-color: #111827; /* Solid color by default */
+            transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+        }
+        #main-header.scrolled {
+            background-color: rgba(17, 24, 39, 0.8); /* Semi-transparent on scroll */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .gallery-image-container {
+            perspective: 1000px;
+        }
+        .gallery-image {
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .gallery-image-container:hover .gallery-image {
+            transform: rotateY(-10deg) rotateX(5deg) scale(1.05);
+            box-shadow: -15px 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        /* Modal Animation */
+        #image-modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        #modal-image {
+            animation-name: zoomIn;
+            animation-duration: 0.4s;
+            transition: transform 0.3s ease-in-out;
+        }
+        @keyframes zoomIn {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 z-50 w-full">
+        <div class="container mx-auto px-6">
+            <nav class="flex items-center justify-between py-4">
+                <div class="logo">
+                     <a href="index.html" class="flex items-center space-x-2">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/NI_Group_logo2.png" alt="N&I Group Logo" class="h-16">
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold uppercase text-gray-300">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <a href="about.html" class="hover:text-white transition">About Us</a>
+                    <a href="management.html" class="hover:text-white transition">Core Management</a>
+                    <div class="relative dropdown">
+                        <a href="NI_PROJECTS.html" class="hover:text-white transition flex items-center">
+                            N&I Projects
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+                        <div class="dropdown-menu absolute bg-gray-800 text-gray-300 mt-2 py-2 rounded-md shadow-xl w-48">
+                            <a href="fruits-export.html" class="block px-4 py-2 text-sm hover:bg-gray-700">Fruits Export</a>
+                            <a href="vegetables-export.html" class="block px-4 py-2 text-sm hover:bg-gray-700">Vegetables Export</a>
+                        </div>
+                    </div>
+                    <a href="clothing.html" class="hover:text-white transition">Clothing</a>
+                    <a href="certifications.html" class="hover:text-white transition">Certificate</a>
+                    <a href="sustainability.html" class="text-orange-500 font-bold transition">Sustainability</a>
+                    <a href="media.html" class="hover:text-white transition">Media</a>
+                    <a href="contact.html" class="hover:text-white transition">Contact</a>
+                </div>
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button">
+                        <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-800 py-4">
+             <a href="index.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Home</a>
+             <a href="about.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">About Us</a>
+             <a href="management.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Core Management</a>
+             <div class="relative">
+                <button id="mobile-projects-button" class="w-full flex justify-between items-center px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white text-left">
+                    <span>N&I Projects</span>
+                    <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="mobile-projects-menu" class="hidden pl-8 bg-gray-700/50">
+                    <a href="NI_PROJECTS.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">All Projects</a>
+                    <a href="fruits-export.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">Fruits Export</a>
+                    <a href="vegetables-export.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">Vegetables Export</a>
+                </div>
+             </div>
+             <a href="clothing.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Clothing</a>
+             <a href="certifications.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Certificate</a>
+             <a href="sustainability.html" class="block px-6 py-2 text-sm text-orange-500 font-bold">Sustainability</a>
+             <a href="media.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Media</a>
+             <a href="contact.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg text-white h-[60vh] flex flex-col justify-center items-center text-center px-4">
+            <div data-aos="fade-down">
+                <h1 class="text-4xl md:text-6xl font-bold font-montserrat leading-tight">Sustainability</h1>
+                <p class="mt-4 text-lg md:text-xl font-light max-w-2xl mx-auto">Building a Greener, More Equitable World</p>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6 grid md:grid-cols-5 gap-12 items-center">
+                <div class="md:col-span-3" data-aos="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-bold font-playfair text-gray-800">Our Commitment to a Better Future</h2>
+                    <div class="mt-6 space-y-4 text-gray-600 leading-relaxed text-lg">
+                        <p>At N & I Group, sustainability drives our commitment to creating a better future. Our eco-friendly practices include efficient resource management, waste reduction, and the adoption of renewable energy, ensuring minimal environmental impact alongside high-quality production.</p>
+                        <p>Aligned with the UN Sustainable Development Goals (SDGs), we champion initiatives that empower women in the workforce, foster community health and well-being, and promote education and skill development. Through an inclusive and ethical work environment, we strive to innovate responsibly, ensuring sustainable growth that positively impacts the environment, society, and future generations. Together, we are building a greener, more equitable world.</p>
+                    </div>
+                </div>
+                <div class="md:col-span-2 gallery-image-container" data-aos="fade-left" data-aos-delay="200">
+                    <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/1.png?raw=true" alt="Sustainable Practice 1" class="gallery-image rounded-lg shadow-xl w-full cursor-pointer">
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Gallery Section -->
+        <section class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="gallery-image-container" data-aos="fade-right" data-aos-delay="200">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/2.png?raw=true" alt="Sustainable Practice 2" class="gallery-image rounded-lg shadow-xl w-full cursor-pointer">
+                    </div>
+                    <div class="gallery-image-container" data-aos="fade-left" data-aos-delay="400">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/3.png?raw=true" alt="Sustainable Practice 3" class="gallery-image rounded-lg shadow-xl w-full cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Image Modal -->
+    <div id="image-modal" class="hidden fixed top-0 left-0 z-[100] w-full h-full bg-black bg-opacity-80 flex justify-center items-center p-4">
+        <span id="close-modal" class="absolute top-5 right-9 text-white text-5xl font-bold hover:text-gray-400 cursor-pointer transition">&times;</span>
+        <img class="max-w-[90%] max-h-[85vh] rounded-lg" id="modal-image">
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                     <a href="index.html" class="flex items-center space-x-2">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/NI_Group_logo2.png" alt="N&I Group Logo" class="h-16">
+                    </a>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Office</h4>
+                    <p class="text-sm">House: 366/4 (Level-4), Road:06 (West), DOHS, Baridhara, Dhaka-1206, Bangladesh</p>
+                    <p class="text-sm mt-2"><a href="mailto:Zakir@nistyles.com" class="hover:text-red-500 transition">E: Zakir@nistyles.com</a></p>
+                    <p class="text-sm"><a href="mailto:trading@nistyles.com" class="hover:text-red-500 transition">E: trading@nistyles.com</a></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="about.html" class="hover:text-red-500 transition">About</a></li>
+                        <li><a href="management.html" class="hover:text-red-500 transition">Core Management</a></li>
+                        <li><a href="NI_PROJECTS.html" class="hover:text-red-500 transition">Project</a></li>
+                        <li><a href="clothing.html" class="hover:text-red-500 transition">Clothing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Get In Touch</h4>
+                    <div class="flex space-x-4">
+                         <a href="contact.html" class="text-gray-400 hover:text-white transition"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9.75 22.031c.375 0 .75-.063 1.094-.188 1.125-.406 1.938-1.531 1.938-2.844v-3.531h-2.5v2.844c0 .406-.281.719-.656.719-.375 0-.656-.313-.656-.719V8.844c0-.406.281-.719.656-.719.375 0 .656.313.656.719v2.844h2.5V8.156c0-1.313-.813-2.438-1.938-2.844-.344-.125-.719-.188-1.094-.188-1.75 0-3.219 1.469-3.219 3.219v7.25c0 1.75 1.469 3.219 3.219 3.219zm6.188-16.594c-1.125-.406-2.469-.188-3.344.688-.875.875-1.094 2.188-.688 3.313.406 1.125 1.5 1.938 2.813 1.938.375 0 .75-.063 1.094-.188 1.125-.406 1.938-1.5 1.938-2.813.031-1.719-1.438-3.188-3.156-3.219-.031 0-.031 0 0 0zm-1.031 4.5c-.375 0-.656-.313-.656-.688 0-.375.281-.688.656-.688.375 0 .656.313.656.688 0 .375-.281.688-.656.688z"></path></svg></a>
+                         <a href="contact.html" class="text-gray-400 hover:text-white transition"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.156c-2.031 0-2.281.016-3.063.047-1.125.047-1.891.25-2.563.516-.703.281-1.281.688-1.844 1.25-.563.563-.969 1.141-1.25 1.844-.266.672-.469 1.438-.516 2.563C2.734 9.719 2.719 9.969 2.719 12c0 2.031.016 2.281.047 3.063.047 1.125.25 1.891.516 2.563.281.703.688 1.281 1.25 1.844.563.563 1.141.969 1.844 1.25.672.266 1.438.469 2.563.516.781.031 1.031.047 3.063.047s2.281-.016 3.063-.047c1.125-.047 1.891-.25 2.563-.516.703-.281 1.281-.688 1.844-1.25.563-.563.969-1.141 1.25-1.844.266-.672.469-1.438-.516-2.563.031-.781.047-1.031.047-3.063s-.016-2.281-.047-3.063c-.047-1.125-.25-1.891-.516-2.563-.281-.703-.688-1.281-1.25-1.844-.563-.563-1.141-.969-1.844-1.25-.672-.266-1.438-.469-2.563-.516C14.281 2.172 14.031 2.156 12 2.156zm0 1.625c2.016 0 2.25.016 3.031.047 1.063.047 1.625.234 2.016.391.469.188.813.406 1.156.75.344.344.563.688.75 1.156.156.391.344.953.391 2.016.031.781.047 1.016.047 3.031s-.016 2.25-.047 3.031c-.047 1.063-.234 1.625-.391 2.016-.188.469-.406.813-.75 1.156-.344.344-.688.563-1.156.75-.391.156-.953.344-2.016.391-.781.031-1.016.047-3.031.047s-2.25-.016-3.031-.047c-1.063-.047-1.625-.234-2.016-.391-.469-.188-.813-.406-1.156-.75-.344-.344-.563-.688-.75-1.156-.156-.391-.344-.953-.391-2.016-.031-.781-.047-1.016-.047-3.031s.016-2.25.047-3.031c.047-1.063.234-1.625.391-2.016.188.469.406-.813.75-1.156.344-.344.688-.563 1.156-.75.391-.156.953-.344 2.016-.391.781-.031 1.016-.047 3.031-.047zm0 10.25c-2.766 0-5.016-2.25-5.016-5.016s2.25-5.016 5.016-5.016 5.016 2.25 5.016 5.016-2.25 5.016-5.016 5.016zm0-8.406c-1.875 0-3.375 1.5-3.375 3.375s1.5 3.375 3.375 3.375 3.375-1.5 3.375-3.375-1.5-3.375-3.375-3.375zM16.953 6c-.563 0-1.016.453-1.016 1.016s.453 1.016 1.016 1.016 1.016-.453 1.016-1.016S17.516 6 16.953 6z"></path></svg></a>
+                         <a href="contact.html" class="text-gray-400 hover:text-white transition"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"></path></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2025 N&I. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="contact.html" class="hover:text-white">Privacy Policy</a>
+                    <a href="contact.html" class="hover:text-white">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const header = document.getElementById('main-header');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileProjectsButton = document.getElementById('mobile-projects-button');
+
+            // Header scroll effect
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            }
+
+            // Set initial state of the header
+            handleScroll(); 
+            window.addEventListener('scroll', handleScroll);
+
+
+            // Mobile menu toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Mobile dropdown toggle
+            if (mobileProjectsButton) {
+                const mobileProjectsMenu = document.getElementById('mobile-projects-menu');
+                mobileProjectsButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    mobileProjectsMenu.classList.toggle('hidden');
+                    mobileProjectsButton.querySelector('svg').classList.toggle('rotate-180');
+                });
+            }
+
+            // Image Gallery Modal
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-image');
+            const closeModal = document.getElementById('close-modal');
+            const galleryImages = document.querySelectorAll('.gallery-image');
+
+            galleryImages.forEach(image => {
+                image.addEventListener('click', () => {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    modalImg.src = image.src;
+                });
+            });
+
+            function hideModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            closeModal.addEventListener('click', hideModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

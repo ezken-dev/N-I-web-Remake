@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N&I Fruit Exports - Delivering Freshness Worldwide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+        }
+        /* New Dropdown Animation Styles */
+        .dropdown .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.95);
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0.2s;
+            pointer-events: none;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        h1, h2, h3, h4, h5, h6, .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/fruit%20banner%20real.png');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        #main-header {
+            transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+        }
+        #main-header.scrolled {
+            background-color: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .scroll-down-arrow {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        /* New Modal Animation Styles */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        /* Staggered animation delays for modal content */
+        #modal-img1 { animation-delay: 0.2s; }
+        #modal-img2 { animation-delay: 0.3s; }
+        #modal-details { animation-delay: 0.4s; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 z-50 w-full bg-gray-900/50">
+        <div class="container mx-auto px-6">
+            <nav class="flex items-center justify-between py-4">
+                <div class="logo">
+                     <a href="index.html" class="flex items-center space-x-2">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/NI_Group_logo2.png" alt="N&I Group Logo" class="h-16">
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold uppercase text-gray-300">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <a href="about.html" class="hover:text-white transition">About Us</a>
+                    <a href="management.html" class="hover:text-white transition">Core Management</a>
+                    <div class="relative dropdown">
+                        <a href="NI_PROJECTS.html" class="hover:text-white transition flex items-center">
+                            N&I Projects
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+                        <div class="dropdown-menu absolute bg-gray-800 text-gray-300 mt-2 py-2 rounded-md shadow-xl w-48">
+                            <a href="fruits-export.html" class="block px-4 py-2 text-sm hover:bg-gray-700">Fruits Export</a>
+                            <a href="vegetables-export.html" class="block px-4 py-2 text-sm hover:bg-gray-700">Vegetables Export</a>
+                        </div>
+                    </div>
+                    <a href="clothing.html" class="hover:text-white transition">Clothing</a>
+                    <a href="certifications.html" class="hover:text-white transition">Certificate</a>
+                    <a href="sustainability.html" class="hover:text-white transition">Sustainability</a>
+                    <a href="media.html" class="hover:text-white transition">Media</a>
+                    <a href="contact.html" class="hover:text-white transition">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button">
+                        <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-800 py-4">
+             <a href="index.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Home</a>
+             <a href="about.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">About Us</a>
+             <a href="management.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Core Management</a>
+             <div class="relative">
+                <button id="mobile-projects-button" class="w-full flex justify-between items-center px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white text-left">
+                    <span>N&I Projects</span>
+                    <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="mobile-projects-menu" class="hidden pl-8 bg-gray-700/50">
+                    <a href="NI_PROJECTS.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">All Projects</a>
+                    <a href="fruits-export.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">Fruits Export</a>
+                    <a href="vegetables-export.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">Vegetables Export</a>
+                </div>
+             </div>
+             <a href="clothing.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Clothing</a>
+             <a href="certifications.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Certificate</a>
+             <a href="sustainability.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Sustainability</a>
+             <a href="media.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Media</a>
+             <a href="contact.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg text-white h-[40vh] md:h-[50vh] flex flex-col justify-center items-center text-center px-4">
+            <div data-aos="fade-down">
+                <h1 class="text-4xl md:text-6xl font-bold font-montserrat leading-tight">N&I Fruit Exports:<br>Delivering Freshness Worldwide</h1>
+            </div>
+            <div class="absolute bottom-10">
+                <a href="#fruits-section" class="scroll-down-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Fruits Section -->
+        <section id="fruits-section" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-xl md:text-2xl font-semibold text-gray-700 max-w-4xl mx-auto leading-relaxed" data-aos="fade-up">
+                    N&I GROUP SPECIALIZES IN EXPORTING PREMIUM-QUALITY FRUITS FROM BANGLADESH DELIVERING UNMATCHED FRESHNESS, RICH FLAVOR, AND SUPERIOR QUALITY TO GLOBAL MARKETS.
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                    <!-- Fruit Item: Mango -->
+                    <div class="fruit-card group bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl" data-fruit="mango" data-aos="fade-up" data-aos-delay="100">
+                        <div class="overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/mango.png" alt="Mango" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300 ease-in-out">
+                        </div>
+                        <div class="p-6 bg-white relative z-10">
+                            <h3 class="text-xl font-bold font-montserrat group-hover:text-red-700 transition-colors duration-300">Mango</h3>
+                        </div>
+                    </div>
+                    <!-- Fruit Item: Jackfruit -->
+                    <div class="fruit-card group bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl" data-fruit="jackfruit" data-aos="fade-up" data-aos-delay="200">
+                        <div class="overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/jackfruit.png" alt="Jackfruit" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300 ease-in-out">
+                        </div>
+                        <div class="p-6 bg-white relative z-10">
+                            <h3 class="text-xl font-bold font-montserrat group-hover:text-red-700 transition-colors duration-300">Jackfruit</h3>
+                        </div>
+                    </div>
+                    <!-- Fruit Item: Litchi -->
+                    <div class="fruit-card group bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl" data-fruit="litchi" data-aos="fade-up" data-aos-delay="300">
+                        <div class="overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/lychee.png" alt="Litchi" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300 ease-in-out">
+                        </div>
+                        <div class="p-6 bg-white relative z-10">
+                            <h3 class="text-xl font-bold font-montserrat group-hover:text-red-700 transition-colors duration-300">Litchi</h3>
+                        </div>
+                    </div>
+                    <!-- Fruit Item: Pineapple -->
+                    <div class="fruit-card group bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl" data-fruit="pineapple" data-aos="fade-up" data-aos-delay="100">
+                        <div class="overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/pineapple.png" alt="Pineapple" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300 ease-in-out">
+                        </div>
+                        <div class="p-6 bg-white relative z-10">
+                            <h3 class="text-xl font-bold font-montserrat group-hover:text-red-700 transition-colors duration-300">Pineapple</h3>
+                        </div>
+                    </div>
+                    <!-- Fruit Item: Banana -->
+                    <div class="fruit-card group bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl" data-fruit="banana" data-aos="fade-up" data-aos-delay="200">
+                        <div class="overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/banana.png" alt="Banana" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300 ease-in-out">
+                        </div>
+                        <div class="p-6 bg-white relative z-10">
+                            <h3 class="text-xl font-bold font-montserrat group-hover:text-red-700 transition-colors duration-300">Banana</h3>
+                        </div>
+                    </div>
+                    <!-- Fruit Item: Boroi -->
+                    <div class="fruit-card group bg-white rounded-lg shadow-md overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl" data-fruit="boroi" data-aos="fade-up" data-aos-delay="300">
+                        <div class="overflow-hidden">
+                            <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/boroi.png" alt="Boroi" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300 ease-in-out">
+                        </div>
+                        <div class="p-6 bg-white relative z-10">
+                            <h3 class="text-xl font-bold font-montserrat group-hover:text-red-700 transition-colors duration-300">Boroi</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Fruit Detail Modal -->
+    <div id="fruit-modal" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-60 p-4 opacity-0 hidden transition-opacity duration-300 ease-in-out">
+        <div id="modal-container" class="transform scale-95 opacity-0 transition-all duration-300 ease-in-out w-full max-w-4xl">
+            <div id="modal-content" class="modal-content relative bg-white rounded-lg shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+                <div id="modal-accent-bar" class="h-2 w-full"></div>
+                <div class="flex justify-between items-start p-4 md:p-6">
+                    <h2 id="modal-title" class="text-2xl md:text-3xl font-bold font-montserrat pr-8"></h2>
+                    <button id="close-modal" class="text-gray-400 hover:text-gray-800 transition-colors flex-shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <div class="px-4 md:px-6 pb-6 overflow-y-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                        <!-- Image Gallery -->
+                        <div class="md:col-span-2 flex flex-col gap-4">
+                            <img id="modal-img1" src="" alt="Fruit Image 1" class="w-full h-auto rounded-lg object-cover shadow-md opacity-0">
+                            <img id="modal-img2" src="" alt="Fruit Image 2" class="w-full h-auto rounded-lg object-cover shadow-md opacity-0">
+                        </div>
+                        <!-- Fruit Details -->
+                        <div id="modal-details" class="md:col-span-3 text-left space-y-3 text-gray-700 opacity-0">
+                            <!-- Details will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                     <a href="index.html" class="flex items-center space-x-2">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/NI_Group_logo2.png" alt="N&I Group Logo" class="h-16">
+                    </a>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Office</h4>
+                    <p class="text-sm">House: 366/4 (Level-4), Road:06 (West), DOHS, Baridhara, Dhaka-1206, Bangladesh</p>
+                    <p class="text-sm mt-4"><a href="mailto:Zakir@nistyles.com" class="hover:text-red-500 transition">Zakir@nistyles.com</a></p>
+                    <p class="text-sm"><a href="mailto:trading@nistyles.com" class="hover:text-red-500 transition">trading@nistyles.com</a></p>
+                    <p class="text-sm mt-2 font-semibold"></p>
+                    <p class="text-sm font-semibold"></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="about.html" class="hover:text-red-500 transition">About</a></li>
+                        <li><a href="management.html" class="hover:text-red-500 transition">Core Management</a></li>
+                        <li><a href="NI_PROJECTS.html" class="hover:text-red-500 transition">Project</a></li>
+                        <li><a href="clothing.html" class="hover:text-red-500 transition">Clothing</a></li>
+                        <li><a href="contact.html" class="hover:text-red-500 transition">Sustainability</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Get In Touch</h4>
+                    <div class="flex space-x-4">
+                         <a href="#" class="text-gray-400 hover:text-white transition">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9.75 22.031c.375 0 .75-.063 1.094-.188 1.125-.406 1.938-1.531 1.938-2.844v-3.531h-2.5v2.844c0 .406-.281.719-.656.719-.375 0-.656-.313-.656-.719V8.844c0-.406.281-.719.656-.719.375 0 .656.313.656.719v2.844h2.5V8.156c0-1.313-.813-2.438-1.938-2.844-.344-.125-.719-.188-1.094-.188-1.75 0-3.219 1.469-3.219 3.219v7.25c0 1.75 1.469 3.219 3.219 3.219zm6.188-16.594c-1.125-.406-2.469-.188-3.344.688-.875.875-1.094 2.188-.688 3.313.406 1.125 1.5 1.938 2.813 1.938.375 0 .75-.063 1.094-.188 1.125-.406 1.938-1.5 1.938-2.813.031-1.719-1.438-3.188-3.156-3.219-.031 0-.031 0 0 0zm-1.031 4.5c-.375 0-.656-.313-.656-.688 0-.375.281-.688.656-.688.375 0 .656.313.656.688 0 .375-.281.688-.656.688z"></path></svg>
+                         </a>
+                         <a href="#" class="text-gray-400 hover:text-white transition">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.156c-2.031 0-2.281.016-3.063.047-1.125.047-1.891.25-2.563.516-.703.281-1.281.688-1.844 1.25-.563.563-.969 1.141-1.25 1.844-.266.672-.469 1.438-.516 2.563C2.734 9.719 2.719 9.969 2.719 12c0 2.031.016 2.281.047 3.063.047 1.125.25 1.891.516 2.563.281.703.688 1.281 1.25 1.844.563.563 1.141.969 1.844 1.25.672.266 1.438.469 2.563.516.781.031 1.031.047 3.063.047s2.281-.016 3.063-.047c1.125-.047 1.891-.25 2.563-.516.703-.281 1.281-.688 1.844-1.25.563-.563.969-1.141 1.25-1.844.266-.672.469-1.438-.516-2.563.031-.781.047-1.031.047-3.063s-.016-2.281-.047-3.063c-.047-1.125-.25-1.891-.516-2.563-.281-.703-.688-1.281-1.25-1.844-.563-.563-1.141-.969-1.844-1.25-.672-.266-1.438-.469-2.563-.516C14.281 2.172 14.031 2.156 12 2.156zm0 1.625c2.016 0 2.25.016 3.031.047 1.063.047 1.625.234 2.016.391.469.188.813.406 1.156.75.344.344.563.688.75 1.156.156.391.344.953.391 2.016.031.781.047 1.016.047 3.031s-.016 2.25-.047 3.031c-.047 1.063-.234 1.625-.391 2.016-.188.469-.406.813-.75 1.156-.344.344-.688.563-1.156.75-.391.156-.953.344-2.016.391-.781.031-1.016.047-3.031.047s-2.25-.016-3.031-.047c-1.063-.047-1.625-.234-2.016-.391-.469-.188-.813-.406-1.156-.75-.344-.344-.563-.688-.75-1.156-.156-.391-.344-.953-.391-2.016-.031-.781-.047-1.016-.047-3.031s.016-2.25.047-3.031c.047-1.063.234-1.625.391-2.016.188.469.406-.813.75-1.156.344-.344.688-.563 1.156-.75.391-.156.953-.344 2.016-.391.781-.031 1.016-.047 3.031-.047zm0 10.25c-2.766 0-5.016-2.25-5.016-5.016s2.25-5.016 5.016-5.016 5.016 2.25 5.016 5.016-2.25 5.016-5.016 5.016zm0-8.406c-1.875 0-3.375 1.5-3.375 3.375s1.5 3.375 3.375 3.375 3.375-1.5 3.375-3.375-1.5-3.375-3.375-3.375zM16.953 6c-.563 0-1.016.453-1.016 1.016s.453 1.016 1.016 1.016 1.016-.453 1.016-1.016S17.516 6 16.953 6z"></path></svg>
+                         </a>
+                         <a href="#" class="text-gray-400 hover:text-white transition">
+                             <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"></path></svg>
+                         </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2025 N&I. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile Menu Logic
+            const header = document.getElementById('main-header');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileProjectsButton = document.getElementById('mobile-projects-button');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled', 'bg-gray-900/80');
+                    header.classList.remove('bg-gray-900/50');
+                } else {
+                    header.classList.remove('scrolled', 'bg-gray-900/80');
+                    header.classList.add('bg-gray-900/50');
+                }
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            if (mobileProjectsButton) {
+                const mobileProjectsMenu = document.getElementById('mobile-projects-menu');
+                const mobileProjectsArrow = mobileProjectsButton.querySelector('svg');
+                mobileProjectsButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    mobileProjectsMenu.classList.toggle('hidden');
+                    mobileProjectsArrow.classList.toggle('rotate-180');
+                });
+            }
+
+            // Fruit Data with Themes
+            const fruitData = {
+                mango: {
+                    title: "Mango",
+                    season: "(May – August)",
+                    img1: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/mango.png",
+                    img2: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/mango%202nd.png",
+                    details: [{ label: "Farming Regions", value: "Rajshahi, Chapai Nawabganj, Naogaon" }, { label: "Varieties", value: "Langra, Himsagar, Amrapali" }, { label: "Taste & Quality", value: "Sweet, juicy, and aromatic with smooth texture" }, { label: "Color", value: "Green to golden yellow depending on variety" }, { label: "Way of Eating", value: "Eaten fresh, juiced, or used in desserts and chutneys" }, { label: "Nutritional Value", value: "Rich in Vitamin C, A, antioxidants; boosts immunity, aids digestion" }],
+                    description: "Cultivated in the mango heartland, harvested at peak ripeness. Superior texture and long shelf life make them ideal for both fresh consumption and processing.",
+                    theme: { bg: 'bg-yellow-400', title: 'text-yellow-800', contentBg: 'bg-yellow-50' }
+                },
+                jackfruit: {
+                    title: "Jackfruit",
+                    season: "(May – September)",
+                    img1: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/jackfruit.png",
+                    img2: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Jackfruit%202nd.png",
+                    details: [{ label: "Farming Regions", value: "Tangail, Gazipur, Narsingdi" }, { label: "Varieties", value: "Khaja, Dorosha" }, { label: "Taste & Quality", value: "Naturally sweet, aromatic, and fibrous" }, { label: "Color", value: "Green exterior with yellow-orange flesh" }, { label: "Way of Eating", value: "Fresh, cooked, canned, or used as meat substitute" }, { label: "Nutritional Value", value: "High in fiber, Vitamin C, potassium; supports digestion and immunity" }],
+                    description: "Grown in loamy soils, these large fruits offer versatility and nutritional benefits. Suitable for retail, frozen goods, and vegan meat alternatives.",
+                    theme: { bg: 'bg-lime-500', title: 'text-lime-800', contentBg: 'bg-lime-50' }
+                },
+                litchi: {
+                    title: "Litchi",
+                    season: "(May – July)",
+                    img1: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/lychee.png",
+                    img2: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/lychee%202nd.png",
+                    details: [{ label: "Farming Regions", value: "Dinajpur, Rajshahi, Pabna" }, { label: "Varieties", value: "Bedana, Bombay" }, { label: "Taste & Quality", value: "Floral-sweet, juicy, and aromatic" }, { label: "Color", value: "Red-pink shell with translucent white pulp" }, { label: "Way of Eating", value: "Eaten fresh or used in desserts and drinks" }, { label: "Nutritional Value", value: "Rich in Vitamin C, antioxidants, copper" }],
+                    description: "Handpicked at peak season for premium taste. High juice content and floral aroma make them ideal for export.",
+                    theme: { bg: 'bg-red-400', title: 'text-red-800', contentBg: 'bg-red-50' }
+                },
+                pineapple: {
+                    title: "Pineapple",
+                    season: "(May – October)",
+                    img1: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/pineapple.png",
+                    img2: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/pinepple%202nd.png",
+                    details: [{ label: "Farming Regions", value: "Sylhet, Mymensingh, Rangamati" }, { label: "Varieties", value: "Giant Kew, Honey Queen" }, { label: "Taste & Quality", value: "Tangy-sweet and aromatic" }, { label: "Color", value: "Golden-yellow flesh with spiky green skin" }, { label: "Way of Eating", value: "Fresh, juiced, or canned" }, { label: "Nutritional Value", value: "High in Vitamin C, bromelain; aids digestion and inflammation" }],
+                    description: "Harvested from hill tracts and plains; ideal for juices, canning, or fresh sale.",
+                    theme: { bg: 'bg-amber-400', title: 'text-amber-800', contentBg: 'bg-amber-50' }
+                },
+                banana: {
+                    title: "Banana",
+                    season: "(Year-round)",
+                    img1: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/banana.png",
+                    img2: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/banana%202nd.png",
+                    details: [{ label: "Farming Regions", value: "Narsingdi, Tangail, Jashore" }, { label: "Varieties", value: "Sagor, Champa, Sabri" }, { label: "Taste & Quality", value: "Soft, sweet, and energy-rich" }, { label: "Color", value: "Yellow skin with creamy white flesh" }, { label: "Way of Eating", value: "Eaten fresh, in desserts, or smoothies" }, { label: "Nutritional Value", value: "Potassium-rich, high in Vitamin B6, fiber; supports heart health and digestion" }],
+                    description: "Cultivated year-round with controlled harvest cycles for consistent supply.",
+                    theme: { bg: 'bg-yellow-300', title: 'text-yellow-800', contentBg: 'bg-yellow-50' }
+                },
+                boroi: {
+                    title: "Boroi / Jujube",
+                    season: "(December – March)",
+                    img1: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/boroi.png",
+                    img2: "https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/boroi%202.png",
+                    details: [{ label: "Farming Regions", value: "Rajshahi, Bogura, Pabna" }, { label: "Varieties", value: "Local and Thai Boroi" }, { label: "Taste & Quality", value: "Tangy-sweet, crisp, and refreshing" }, { label: "Color", value: "Green to brownish-red" }, { label: "Way of Eating", value: "Fresh, dried, or pickled" }, { label: "Nutritional Value", value: "High in Vitamin C, antioxidants; boosts immunity and skin health" }],
+                    description: "Matures in winter; suitable for fresh or dried export markets.",
+                    theme: { bg: 'bg-emerald-500', title: 'text-emerald-800', contentBg: 'bg-emerald-50' }
+                }
+            };
+
+            // Modal Logic
+            const fruitModal = document.getElementById('fruit-modal');
+            const modalContainer = document.getElementById('modal-container');
+            const modalContent = document.getElementById('modal-content');
+            const closeModalButton = document.getElementById('close-modal');
+            const modalAccentBar = document.getElementById('modal-accent-bar');
+            const fruitCards = document.querySelectorAll('.fruit-card');
+
+            const modalTitle = document.getElementById('modal-title');
+            const modalImg1 = document.getElementById('modal-img1');
+            const modalImg2 = document.getElementById('modal-img2');
+            const modalDetails = document.getElementById('modal-details');
+
+            function openModal(fruitKey) {
+                const data = fruitData[fruitKey];
+                if (!data) return;
+                
+                // --- THEME UPDATE ---
+                modalAccentBar.className = 'h-2 w-full';
+                modalTitle.className = 'text-2xl md:text-3xl font-bold font-montserrat pr-8';
+                modalContent.className = modalContent.className.replace(/bg-\w+-\d+/g, 'bg-white');
+
+                modalAccentBar.classList.add(data.theme.bg);
+                modalTitle.classList.add(data.theme.title);
+                modalContent.classList.add(data.theme.contentBg);
+
+                // --- CONTENT POPULATION ---
+                modalTitle.textContent = `${data.title} ${data.season}`;
+                modalImg1.src = data.img1;
+                modalImg2.src = data.img2;
+                
+                let detailsHtml = '<div class="space-y-5">';
+                let i = 0;
+                data.details.forEach(item => {
+                    detailsHtml += `
+                        <div class="opacity-0 animate-fade-in" style="animation-delay: ${0.4 + i * 0.08}s;">
+                            <p class="text-xs sm:text-sm font-bold uppercase tracking-wider ${data.theme.title}">${item.label}</p>
+                            <p class="text-md sm:text-lg text-gray-800 font-montserrat">${item.value}</p>
+                        </div>
+                    `;
+                    i++;
+                });
+                detailsHtml += `
+                    <div class="pt-4 border-t border-gray-300 mt-6 opacity-0 animate-fade-in" style="animation-delay: ${0.4 + i * 0.08}s;">
+                        <p class="text-lg sm:text-xl font-playfair italic text-gray-600 leading-relaxed">${data.description}</p>
+                    </div>
+                </div>`;
+                modalDetails.innerHTML = detailsHtml;
+
+                // --- ANIMATION & DISPLAY ---
+                const animatedElements = modalContainer.querySelectorAll('#modal-img1, #modal-img2, #modal-details');
+                animatedElements.forEach(el => el.classList.add('opacity-0'));
+
+                fruitModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                
+                setTimeout(() => {
+                    fruitModal.classList.remove('opacity-0');
+                    modalContainer.classList.remove('scale-95', 'opacity-0');
+                    animatedElements.forEach(el => el.classList.add('animate-fade-in'));
+                }, 20); 
+            }
+
+            function closeModal() {
+                modalContainer.classList.add('scale-95', 'opacity-0');
+                fruitModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    fruitModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                    const animatedElements = modalContainer.querySelectorAll('.animate-fade-in');
+                    animatedElements.forEach(el => el.classList.remove('animate-fade-in'));
+                }, 300);
+            }
+
+            fruitCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const fruitKey = card.dataset.fruit;
+                    openModal(fruitKey);
+                });
+            });
+
+            closeModalButton.addEventListener('click', closeModal);
+            fruitModal.addEventListener('click', (event) => {
+                if (event.target === fruitModal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

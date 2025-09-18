@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N&I Group - N&I Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        /* New Dropdown Animation Styles */
+        .dropdown .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px) scale(0.95);
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0.2s;
+            pointer-events: none; /* Disables interaction when hidden */
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto; /* Re-enables interaction when visible */
+        }
+        h1, h2, h3, h4, h5, h6, .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        #main-header {
+            background-color: #111827;
+            transition: background-color 0.5s ease, backdrop-filter 0.5s ease;
+        }
+        #main-header.scrolled {
+            background-color: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/feature-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Image Scroller Styles */
+        .scroller {
+            overflow: hidden;
+            -webkit-mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+            mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+        }
+        .scroller-inner {
+            display: flex;
+            gap: 1.5rem; /* 24px */
+            padding-bottom: 1.5rem; /* For shadow visibility */
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        .scroller:hover .scroller-inner {
+            animation-play-state: paused;
+        }
+        @keyframes scroll {
+            to {
+                transform: translateX(calc(-50% - 0.75rem)); /* Half content width + half gap */
+            }
+        }
+        .scroll-item {
+            flex: 0 0 auto;
+            width: 250px; /* Adjust width as needed */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .scroll-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header id="main-header" class="sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <nav class="flex items-center justify-between py-4">
+                <div class="logo">
+                     <a href="index.html" class="flex items-center space-x-2">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/NI_Group_logo2.png" alt="N&I Group Logo" class="h-16">
+                    </a>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold uppercase text-gray-300">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <a href="about.html" class="hover:text-white transition">About Us</a>
+                    <a href="management.html" class="hover:text-white transition">Core Management</a>
+                    <div class="relative dropdown">
+                        <a href="NI_PROJECTS.html" class="text-orange-500 font-bold flex items-center">
+                            N&I Projects
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </a>
+                        <div class="dropdown-menu absolute bg-gray-800 text-gray-300 mt-2 py-2 rounded-md shadow-xl w-48">
+                            <a href="fruits-export.html" class="block px-4 py-2 text-sm hover:bg-gray-700">Fruits Export</a>
+                            <a href="vegetables-export.html" class="block px-4 py-2 text-sm hover:bg-gray-700">Vegetables Export</a>
+                        </div>
+                    </div>
+                    <a href="clothing.html" class="hover:text-white transition">Clothing</a>
+                    <a href="certifications.html" class="hover:text-white transition">Certificate</a>
+                    <a href="sustainability.html" class="hover:text-white transition">Sustainability</a>
+                    <a href="media.html" class="hover:text-white transition">Media</a>
+                    <a href="contact.html" class="hover:text-white transition">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-button">
+                        <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-800 py-4">
+             <a href="index.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Home</a>
+             <a href="about.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">About Us</a>
+             <a href="management.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Core Management</a>
+             <div class="relative">
+                <button id="mobile-projects-button" class="w-full flex justify-between items-center px-6 py-2 text-sm text-orange-500 font-bold text-left">
+                    <span>N&I Projects</span>
+                    <svg class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="mobile-projects-menu" class="hidden pl-8 bg-gray-700/50">
+                    <a href="NI_PROJECTS.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">All Projects</a>
+                    <a href="fruits-export.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">Fruits Export</a>
+                    <a href="vegetables-export.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-600 hover:text-white">Vegetables Export</a>
+                </div>
+             </div>
+             <a href="clothing.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Clothing</a>
+             <a href="certifications.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Certificate</a>
+             <a href="sustainability.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Sustainability</a>
+             <a href="media.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Media</a>
+             <a href="contact.html" class="block px-6 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg text-white text-center py-20">
+            <div class="container mx-auto" data-aos="fade-in">
+                <h1 class="text-5xl font-bold font-montserrat">N&I Projects</h1>
+                <svg class="mx-auto mt-4" width="50" height="2" viewBox="0 0 50 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="50" height="2" fill="#EF4444"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6 space-y-20">
+
+                <!-- Intro -->
+                <div class="text-center max-w-4xl mx-auto" data-aos="fade-up">
+                    <p class="text-lg text-gray-600">N&I Projects is the core operational and development division under N&I Group, responsible for managing and executing large-scale commercial, industrial, and export-oriented initiatives. Our mission is to provide reliable, efficient, and scalable project solutions that meet the evolving needs of international clients and business partners.</p>
+                </div>
+
+                <!-- Futuretex Section -->
+                <div data-aos="fade-up">
+                     <div class="max-w-4xl mx-auto text-left mb-10">
+                        <h2 class="text-3xl font-bold font-montserrat">Futuretex: Green Industrial Factory in Rural Bangladesh</h2>
+                        <p class="mt-4 text-gray-600">Futuretex is more than a factory—it's a bold vision for the future of sustainable manufacturing in Bangladesh. Strategically located in the heart of the countryside, surrounded by lush rice paddies, tropical trees, and traditional canals, Futuretex sets a new benchmark in green industrial development by harmonizing environmental responsibility, human-centered design, and advanced technologies.</p>
+                    </div>
+                    <div class="max-w-4xl mx-auto space-y-8 text-gray-700">
+                        <div>
+                            <h3 class="text-xl font-semibold font-montserrat flex items-center"><i class="fas fa-building text-blue-500 mr-3"></i>Architectural Design & Structure</h3>
+                            <p class="mt-2">At the core of Futuretex stands a state-of-the-art, LEED-certified production facility, featuring:</p>
+                            <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+                                <li>A long, rectangular main building with a white and blue exterior reflecting modern industrial elegance.</li>
+                                <li>A fully solar-paneled rooftop, optimized to generate clean energy and reduce the factory's carbon footprint.</li>
+                                <li>Adjacent structures that follow the same architectural identity—flat roofs, HVAC-integrated designs, and energy-efficient construction materials.</li>
+                                <li>Every structure within the compound follows a modular, organized layout to support lean operations while reducing energy waste and enhancing airflow.</li>
+                            </ul>
+                        </div>
+                         <div>
+                            <h3 class="text-xl font-semibold font-montserrat flex items-center"><i class="fas fa-tint text-cyan-500 mr-3"></i>Water Sustainability & Rainwater Harvesting</h3>
+                            <p class="mt-2">One of Futuretex's signature features is its large, oval-shaped rainwater reservoir, positioned beside the main factory. This reservoir:</p>
+                            <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+                                <li>Captures and stores rainwater for reuse in non-potable processes.</li>
+                                <li>Helps recharge the groundwater table.</li>
+                                <li>Is landscaped with native plants and natural edges, allowing it to seamlessly blend into the rural terrain while supporting local biodiversity.</li>
+                                <li>The site's stormwater management system ensures zero water runoff and a sustainable balance with the environment.</li>
+                            </ul>
+                        </div>
+                         <div>
+                            <h3 class="text-xl font-semibold font-montserrat flex items-center"><i class="fas fa-leaf text-green-600 mr-3"></i>Green Environment & Rural Harmony</h3>
+                             <p class="mt-2">Designed with deep sensitivity to its surroundings, Futuretex is enveloped in rich greenery native to Bangladesh, including:</p>
+                             <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+                                <li>Rows of palm trees, banana plants, and local flowering shrubs.</li>
+                                <li>Landscaped boundary walls using climbing vines and green mesh fencing.</li>
+                                <li>Carefully preserved rural elements such as distant huts, paddy fields, and canals, maintaining cultural harmony.</li>
+                            </ul>
+                        </div>
+                        <div>
+                           <h3 class="text-xl font-semibold font-montserrat flex items-center"><i class="fas fa-wind text-gray-500 mr-3"></i>Natural Ventilation & Climate Adaptation</h3>
+                           <p class="mt-2">Built to endure the warm and humid Bangladeshi climate, the factory features:</p>
+                           <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+                               <li>Natural ventilation systems integrated into the building's envelope for cross-flow airflow.</li>
+                               <li>Sun-shading awnings, green walls, and light-reflecting materials to reduce indoor heat load.</li>
+                               <li>Energy-efficient insulation and daylighting strategies to minimize the need for artificial cooling and lighting.</li>
+                           </ul>
+                       </div>
+                        <div>
+                           <h3 class="text-xl font-semibold font-montserrat flex items-center"><i class="fas fa-users text-purple-500 mr-3"></i>Human Well-Being at the Core</h3>
+                            <p class="mt-2">Futuretex isn't just a production hub—it's a humane workplace. The design prioritizes:</p>
+                           <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+                               <li>Healthy, well-lit working environments with access to daylight and greenery.</li>
+                               <li>Recreational spaces, rest zones, and safe pedestrian pathways within the complex.</li>
+                               <li>Staff well-being programs focused on hygiene, nutrition, and mental health.</li>
+                           </ul>
+                       </div>
+                        <div>
+                           <h3 class="text-xl font-semibold font-montserrat flex items-center"><i class="fas fa-cogs text-yellow-600 mr-3"></i>Technological Advancement</h3>
+                           <p class="mt-2">At Futuretex, innovation is built into every layer of the operation:</p>
+                           <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+                               <li>Digitally connected production systems using IoT for real-time monitoring and optimization.</li>
+                               <li>Smart energy management integrating solar, grid, and backup power.</li>
+                               <li>Future-readiness for automation, AI-driven logistics, and eco-certification tracking.</li>
+                           </ul>
+                       </div>
+                       <div>
+                           <h3 class="text-xl font-semibold font-montserrat flex items-center"><i class="fas fa-globe text-red-500 mr-3"></i>A Global Standard in Green Manufacturing</h3>
+                           <p class="mt-2">Futuretex is not just a national milestone—it is designed to be globally competitive. With sustainability at its core and innovation in every detail, it reflects:</p>
+                           <ul class="list-disc list-inside mt-2 ml-4 space-y-1">
+                               <li>Bangladesh's emergence as a leader in green garment and textile exports.</li>
+                               <li>A new paradigm of eco-industrial parks where the planet, people, and progress align.</li>
+                           </ul>
+                           <p class="mt-4 font-semibold">Futuretex is where sustainability meets ambition. It is the factory of tomorrow, rooted in the land and values of Bangladesh—but ready for the world.</p>
+                       </div>
+                    </div>
+                    <div class="mt-16" data-aos="zoom-in">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/_2Fassets_2Fimg_2Fwide.png" alt="Futuretex Factory" class="rounded-lg shadow-2xl w-full mx-auto">
+                    </div>
+                </div>
+
+                <!-- Fruits Section -->
+                <div data-aos="fade-up">
+                    <div class="max-w-4xl mx-auto text-left mb-10">
+                        <h2 class="text-3xl font-bold font-montserrat flex items-center"><i class="fas fa-globe-americas text-green-500 mr-3"></i>Our Projects – N&I Group Premium Fruit Exports</h2>
+                        <p class="mt-4 text-gray-600">At N&I Group, we are proud to bring the richness of Bangladesh's soil to the global market through our premium fruit export initiative. Currently, we specialize in exporting some of the country's finest and most in-demand fruits — including Mango, Jackfruit, Litchi, Pineapple, Banana, and Boroi (Jujube) — all grown in the most fertile regions of Bangladesh and harvested at peak ripeness to ensure unmatched taste, quality, and freshness.</p>
+                        <p class="mt-2 text-gray-600">This project represents our deep commitment to agricultural excellence, sustainable sourcing, and building trusted international trade relationships. Each fruit showcased here is backed by detailed sourcing information, nutritional benefits, and export readiness.</p>
+                        <p class="mt-2 text-gray-600">We're not stopping here — more varieties will be introduced soon, as we continue to expand our global portfolio to meet rising demands across Asia, the Middle East, Europe, and beyond.</p>
+                        <p class="mt-4 font-semibold text-gray-700">👉 Click on the images below to explore each fruit in detail</p>
+                    </div>
+                    <div class="scroller">
+                        <div class="scroller-inner">
+                            <!-- Original Set -->
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/mango.png" alt="Mango" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/jackfruit.png" alt="Jackfruit" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/lychee.png" alt="Lychee" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/pineapple.png" alt="Pineapple" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/banana.png" alt="Banana" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/boroi.png" alt="Boroi" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <!-- Duplicated Set for infinite scroll -->
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/mango.png" alt="Mango" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/jackfruit.png" alt="Jackfruit" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/lychee.png" alt="Lychee" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/pineapple.png" alt="Pineapple" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/banana.png" alt="Banana" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="fruits-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/boroi.png" alt="Boroi" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vegetables Section -->
+                <div data-aos="fade-up">
+                    <div class="max-w-4xl mx-auto text-left mb-10">
+                        <h2 class="text-3xl font-bold font-montserrat">N&I Group Premium Vegetable Exports</h2>
+                        <p class="mt-4 text-gray-600">Alongside fruits, N&I Group proudly exports a growing selection of premium Bangladeshi vegetables, harvested from top farming regions and prepared to meet global quality and compliance standards. Our current export lineup includes Bitter Gourd, Okra, Pumpkin, Eggplant, Carrot, and Green Chili — all known for their freshness, color, nutritional value, and market demand.</p>
+                        <p class="mt-2 text-gray-600">These vegetables are cultivated under careful supervision in fertile regions like Bogura, Jessore, Mymensingh, and Comilla, and harvested in their ideal seasons to ensure extended shelf life and superior quality — suitable for bulk distribution, processing, and direct retail in Asia, the Middle East, Europe, and the Americas.</p>
+                        <p class="mt-2 text-gray-600">We're committed to expanding our vegetable offerings, bringing in new seasonal varieties to meet evolving buyer needs and international tastes.</p>
+                        <p class="mt-4 font-semibold text-gray-700">👉 Click on the images below to explore individual vegetables and access full details.</p>
+                    </div>
+                    <div class="scroller">
+                         <div class="scroller-inner">
+                            <!-- Original Set -->
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Bitter%20Gourd%20(Karela)%201.png" alt="Bitter Gourd" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Okra%20(Vindi)%201.png" alt="Okra" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Pumpkin%20(Kumra)%201.png" alt="Pumpkin" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Eggplant%20(Beguni)%201.png" alt="Eggplant" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Carrot%20(Gajar)%201.png" alt="Carrot" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Green%20Chili%20(Hing)%201.png" alt="Green Chili" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <!-- Duplicated Set for infinite scroll -->
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Bitter%20Gourd%20(Karela)%201.png" alt="Bitter Gourd" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Okra%20(Vindi)%201.png" alt="Okra" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Pumpkin%20(Kumra)%201.png" alt="Pumpkin" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Eggplant%20(Beguni)%201.png" alt="Eggplant" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Carrot%20(Gajar)%201.png" alt="Carrot" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                            <a href="vegetables-export.html"><img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/Green%20Chili%20(Hing)%201.png" alt="Green Chili" class="scroll-item rounded-lg shadow-lg cursor-pointer"></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                     <a href="index.html" class="flex items-center space-x-2">
+                        <img src="https://raw.githubusercontent.com/ezken-dev/N-I-project-images/main/NI_Group_logo2.png" alt="N&I Group Logo" class="h-16">
+                    </a>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Office</h4>
+                    <p class="text-sm">House: 366/4 (Level-4), Road:06 (West), DOHS, Baridhara, Dhaka-1206, Bangladesh</p>
+                    <p class="text-sm mt-2"><a href="mailto:Zakir@nistyles.com" class="hover:text-red-500 transition">E: Zakir@nistyles.com</a></p>
+                    <p class="text-sm"><a href="mailto:trading@nistyles.com" class="hover:text-red-500 transition">E: trading@nistyles.com</a></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="about.html" class="hover:text-red-500 transition">About Us</a></li>
+                        <li><a href="management.html" class="hover:text-red-500 transition">Core Management</a></li>
+                        <li><a href="clothing.html" class="hover:text-white transition">Clothing</a></li>
+                        <li><a href="sustainability.html" class="hover:text-white transition">Sustainability</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4 font-montserrat">Get in Touch</h4>
+                    <div class="flex space-x-4">
+                        <a href="contact.html" class="text-gray-400 hover:text-white transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                         <a href="contact.html" class="text-gray-400 hover:text-white transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg>
+                        </a>
+                         <a href="contact.html" class="text-gray-400 hover:text-white transition">
+                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12.011c0 4.432 2.865 8.18 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.011C22 6.477 17.523 2 12 2z" clip-rule="evenodd" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2025 N&I. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="contact.html" class="hover:text-white">Privacy Policy</a>
+                    <a href="contact.html" class="hover:text-white">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const header = document.getElementById('main-header');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+             // Mobile projects dropdown toggle
+            const mobileProjectsButton = document.getElementById('mobile-projects-button');
+            if (mobileProjectsButton) {
+                const mobileProjectsMenu = document.getElementById('mobile-projects-menu');
+                const mobileProjectsArrow = mobileProjectsButton.querySelector('svg');
+
+                mobileProjectsButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    mobileProjectsMenu.classList.toggle('hidden');
+                    mobileProjectsArrow.classList.toggle('rotate-180');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
